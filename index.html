@@ -6,17 +6,16 @@
   <title>श्री जीण धाम ट्रस्ट (रजि.) इन्दौर | Shree Jeen Dham Trust</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #FDF7EC;
-      --bg-bottom: #F7EBD7;
-      --card-surface: #FFFDF9;
-      --card-border: #E6CFA8;
-      --matte-surface: #FAF2E4;
-      --maroon: #7A1E2C;
-      --maroon-soft: #942B3B;
-      --saffron-gold: #C88A2B;
+      --maroon-deep: #6E1120;
+      --maroon-velvet: #9C1B2E;
+      --maroon-accent: #7A1E2C;
+      --gold-rich: #D49B42;
+      --gold-saffron: #C88A2B;
+      --gold-champagne: #FDE4AE;
+      --parchment: #FCF5E6;
       --text-primary: #3A221D;
       --text-muted: #6E5349;
     }
@@ -31,36 +30,36 @@
     body {
       font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
       min-height: 100vh;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background: linear-gradient(170deg, #F5DFB8 0%, #EBC892 50%, #E2B473 100%);
       color: var(--text-primary);
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 24px 16px 40px;
+      padding: 24px 16px 44px;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Ultra-subtle radial mandala / sun-ray watermark (6-8% opacity, 40s calm rotation) */
-    .mandala-bg {
+    /* Intricate Multi-Layered Inline SVG Sacred Mandala Watermark */
+    .mandala-stage {
       position: fixed;
-      top: -180px;
-      left: 50%;
-      width: 720px;
-      height: 720px;
-      margin-left: -360px;
-      border-radius: 50%;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.07;
-      background:
-        radial-gradient(circle, rgba(200, 138, 43, 0.55) 0%, rgba(200, 138, 43, 0) 68%),
-        repeating-conic-gradient(
-          from 0deg,
-          rgba(122, 30, 44, 0.65) 0deg 6deg,
-          transparent 6deg 18deg
-        );
-      animation: mandalaRotate 40s linear infinite, mandalaBreath 8s ease-in-out infinite;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .mandala-svg {
+      width: 780px;
+      height: 780px;
+      margin-top: -210px;
+      opacity: 0.14;
+      color: #8C4A19;
+      animation: mandalaRotate 90s linear infinite;
+      will-change: transform;
     }
 
     @keyframes mandalaRotate {
@@ -68,40 +67,143 @@
       to { transform: rotate(360deg); }
     }
 
-    @keyframes mandalaBreath {
-      0%, 100% { opacity: 0.06; }
-      50% { opacity: 0.08; }
+    /* Floating Sacred Light Particles / Diya Sparks */
+    .particles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
     }
 
-    /* Main Card Surface */
+    .spark {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF7D6 0%, #F7B733 55%, rgba(247, 183, 51, 0) 100%);
+      box-shadow: 0 0 10px rgba(255, 224, 130, 0.75);
+      opacity: 0;
+      animation: sparkDrift var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes sparkDrift {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.6);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.78;
+      }
+      50% {
+        transform: translateY(-48vh) translateX(var(--sway, 16px)) scale(1);
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(-98vh) translateX(calc(var(--sway, 16px) * -0.7)) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+    /* Main Card: Warm Parchment Ivory with Ornate Double-Border Frame */
     .main-card {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 460px;
-      background: var(--card-surface);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
+      max-width: 468px;
+      background: var(--parchment);
+      border: 1.5px solid var(--gold-rich);
+      border-radius: 26px;
       box-shadow:
-        0 18px 44px rgba(58, 34, 29, 0.07),
-        0 4px 14px rgba(200, 138, 43, 0.06);
-      padding: 26px 22px 28px;
+        inset 0 0 0 4px var(--parchment),
+        inset 0 0 0 5px rgba(212, 155, 66, 0.42),
+        0 26px 60px rgba(84, 34, 14, 0.22),
+        0 6px 18px rgba(110, 17, 32, 0.12);
+      overflow: hidden;
+    }
+
+    /* Royal Temple Header Banner with Jharokha Arch Bottom */
+    .temple-header {
+      position: relative;
+      background: linear-gradient(180deg, var(--maroon-deep) 0%, var(--maroon-velvet) 100%);
+      padding: 12px 18px 28px;
+      text-align: center;
+      overflow: visible;
+    }
+
+    .toran-garland {
+      width: 100%;
+      display: block;
+      margin: -12px 0 6px;
+      transform-origin: top center;
+      animation: toranSway 6.5s ease-in-out infinite;
+    }
+
+    @keyframes toranSway {
+      0%, 100% { transform: rotate(-0.4deg) translateY(0); }
+      50% { transform: rotate(0.4deg) translateY(1px); }
+    }
+
+    .mantras {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gold-champagne);
+      letter-spacing: 0.25px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .jharokha-arch {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 22px;
+      display: block;
+    }
+
+    /* Card Body */
+    .card-body {
+      position: relative;
+      padding: 8px 22px 28px;
       text-align: center;
     }
 
-    /* Entrance Animation */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(14px);
-      animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* Corner Filigree SVGs */
+    .filigree {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      color: #C88F3A;
+      opacity: 0.28;
+      pointer-events: none;
     }
 
-    .delay-1 { animation-delay: 60ms; }
-    .delay-2 { animation-delay: 120ms; }
-    .delay-3 { animation-delay: 180ms; }
-    .delay-4 { animation-delay: 240ms; }
-    .delay-5 { animation-delay: 300ms; }
-    .delay-6 { animation-delay: 360ms; }
+    .filigree--tl { top: 8px; left: 8px; }
+    .filigree--tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .filigree--bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .filigree--br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    /* Entrance Choreography */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUpIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .d-1 { animation-delay: 70ms; }
+    .d-2 { animation-delay: 140ms; }
+    .d-3 { animation-delay: 210ms; }
+    .d-4 { animation-delay: 280ms; }
+    .d-5 { animation-delay: 350ms; }
+    .d-6 { animation-delay: 420ms; }
+    .d-7 { animation-delay: 490ms; }
 
     @keyframes fadeUpIn {
       to {
@@ -110,70 +212,75 @@
       }
     }
 
-    /* Auspicious Mantras */
-    .mantras {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--maroon);
-      opacity: 0.88;
-      margin-bottom: 18px;
-      letter-spacing: 0.2px;
-    }
-
-    /* Circular Emblem / Logo with Soft Golden Halo */
-    .emblem-wrap {
+    /* Royal Mataji Medallion Frame */
+    .medallion-wrap {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 16px;
+      width: 168px;
+      height: 168px;
+      margin: -34px auto 10px;
+      z-index: 2;
     }
 
-    .emblem-halo {
+    .medallion-halo {
       position: absolute;
-      width: 146px;
-      height: 146px;
+      inset: -10px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(200, 138, 43, 0.24) 0%, rgba(200, 138, 43, 0.04) 60%, transparent 75%);
-      animation: haloPulse 6s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(245, 190, 98, 0.45) 0%, rgba(212, 155, 66, 0.14) 55%, transparent 74%);
+      animation: haloPulse 5s ease-in-out infinite;
     }
 
     @keyframes haloPulse {
-      0%, 100% { transform: scale(0.98); opacity: 0.85; }
-      50% { transform: scale(1.04); opacity: 1; }
+      0%, 100% { transform: scale(0.97); opacity: 0.85; }
+      50% { transform: scale(1.05); opacity: 1; }
     }
 
-    .emblem-circle {
+    .lotus-chakra-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: chakraSpin 40s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes chakraSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .medallion-inner {
       position: relative;
-      width: 118px;
-      height: 118px;
+      width: 126px;
+      height: 126px;
       border-radius: 50%;
-      background: #FFFFFF;
-      border: 2px solid var(--card-border);
-      box-shadow: 0 6px 20px rgba(122, 30, 44, 0.09);
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #FFF4CE 0%, #F5BE62 56%, #C4631A 100%);
+      border: 2.5px solid #FDE4AE;
+      box-shadow:
+        0 0 0 2px #9C1B2E,
+        0 10px 26px rgba(110, 17, 32, 0.28);
       overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
     }
 
-    .emblem-circle img {
-      width: 92%;
-      height: 92%;
+    .medallion-inner img {
+      width: 96%;
+      height: 96%;
       object-fit: contain;
+      filter: drop-shadow(0 4px 8px rgba(80, 20, 8, 0.25));
     }
 
     /* Titles */
     .title-hi {
-      font-size: 1.42rem;
-      font-weight: 700;
-      color: var(--maroon);
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--maroon-deep);
       line-height: 1.3;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .title-en {
@@ -184,26 +291,54 @@
       letter-spacing: 0.25px;
     }
 
-    /* Refined Lotus Divider with Gentle Light-Sheen Pass */
-    .lotus-divider {
-      position: relative;
+    /* Twin Animated Diya SVGs + Ornate Lotus Divider */
+    .sacred-divider {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin: 16px 0 18px;
-      overflow: hidden;
+      margin: 14px 0 16px;
     }
 
-    .lotus-divider::before,
-    .lotus-divider::after {
-      content: "";
+    .divider-line {
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+      background: linear-gradient(90deg, transparent, var(--gold-rich), transparent);
     }
 
-    .lotus-icon {
+    .diya-svg {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      overflow: visible;
+    }
+
+    .diya-flame {
+      transform-origin: 17px 14px;
+      animation: flameFlicker 1.9s ease-in-out infinite alternate;
+    }
+
+    .diya-svg--right .diya-flame {
+      animation-delay: -0.9s;
+    }
+
+    .diya-glow {
+      animation: glowPulse 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scaleY(0.94) scaleX(1.03) skewX(-2deg); }
+      35% { transform: scaleY(1.06) scaleX(0.95) skewX(2deg); }
+      70% { transform: scaleY(0.98) scaleX(1.01) skewX(-1deg); }
+      100% { transform: scaleY(1.05) scaleX(0.96) skewX(1.5deg); }
+    }
+
+    @keyframes glowPulse {
+      from { opacity: 0.45; }
+      to { opacity: 0.8; }
+    }
+
+    .lotus-center {
       position: relative;
       display: inline-flex;
       padding: 2px 6px;
@@ -211,7 +346,7 @@
       border-radius: 999px;
     }
 
-    .lotus-icon::after {
+    .lotus-center::after {
       content: "";
       position: absolute;
       top: 0;
@@ -220,15 +355,15 @@
       height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
       transform: skewX(-20deg);
-      animation: sacredSheen 7s ease-in-out infinite;
+      animation: sheenSweep 6.5s ease-in-out infinite;
     }
 
-    @keyframes sacredSheen {
-      0%, 72% { left: -120%; }
+    @keyframes sheenSweep {
+      0%, 70% { left: -120%; }
       100% { left: 160%; }
     }
 
-    /* Understated Section Label with Hairline Dividers */
+    /* Section Label */
     .section-label {
       display: flex;
       align-items: center;
@@ -244,18 +379,19 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: #EDE0CA;
+      background: rgba(212, 155, 66, 0.42);
     }
 
-    /* Social Link Cards */
+    /* Elevated Tactile Social Link Cards */
     .links {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
       margin-bottom: 26px;
     }
 
     .link-card {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 13px;
@@ -263,18 +399,41 @@
       padding: 13px 14px;
       border-radius: 16px;
       background: #FFFFFF;
-      border: 1px solid #EFE2CC;
-      box-shadow: 0 2px 8px rgba(58, 34, 29, 0.04);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.2s ease,
-                  border-color 0.2s ease;
+      border: 1px solid rgba(212, 155, 66, 0.35);
+      box-shadow:
+        0 6px 18px rgba(110, 17, 32, 0.08),
+        0 1px 3px rgba(200, 143, 58, 0.18);
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
       text-align: left;
+      overflow: hidden;
+    }
+
+    .link-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12%;
+      bottom: 12%;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, #F5BE62, #9C1B2E);
+      opacity: 0;
+      transition: opacity 0.22s ease;
     }
 
     .link-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--saffron-gold);
-      box-shadow: 0 8px 20px rgba(200, 138, 43, 0.12);
+      transform: translateY(-3px);
+      border-color: var(--gold-rich);
+      box-shadow:
+        0 12px 26px rgba(110, 17, 32, 0.13),
+        0 2px 8px rgba(212, 155, 66, 0.28);
+    }
+
+    .link-card:hover::before {
+      opacity: 1;
     }
 
     .link-card:active {
@@ -282,21 +441,22 @@
     }
 
     .icon-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       color: #FFFFFF;
+      box-shadow: 0 5px 12px rgba(58, 34, 29, 0.18);
     }
 
-    .icon-fb { background: #1877F2; }
-    .icon-wa-ch { background: #128C7E; }
-    .icon-wa-gp { background: #22C55E; }
+    .icon-fb { background: linear-gradient(135deg, #1877F2, #0C5AC4); }
+    .icon-wa-ch { background: linear-gradient(135deg, #128C7E, #075E54); }
+    .icon-wa-gp { background: linear-gradient(135deg, #25D366, #128C7E); }
     .icon-ig { background: linear-gradient(45deg, #F09433, #E6683C, #DC2743, #CC2366, #BC1888); }
-    .icon-yt { background: #EF4444; }
+    .icon-yt { background: linear-gradient(135deg, #FF1A1A, #C40000); }
 
     .btn-text {
       flex: 1;
@@ -319,111 +479,152 @@
       margin-top: 2px;
     }
 
+    /* Rich Satin Gradient Action Pills with Light-Sheen Sweep */
     .action-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--maroon);
-      background: #FAF2E4;
-      border: 1px solid #E6CFA8;
-      padding: 5px 11px;
-      border-radius: 999px;
-      flex-shrink: 0;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .link-card:hover .action-pill {
-      transform: translateX(2px);
-      background: var(--maroon);
-      border-color: var(--maroon);
+      font-weight: 700;
       color: #FFFDF9;
+      background: linear-gradient(135deg, #B8741E 0%, #8E1B2B 100%);
+      padding: 6px 11px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(110, 17, 32, 0.22);
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Bottom Mahotsav Section (Informational) */
+    .action-pill::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      animation: pillSheen 5s ease-in-out infinite;
+    }
+
+    @keyframes pillSheen {
+      0%, 72% { left: -130%; }
+      100% { left: 160%; }
+    }
+
+    .pill-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .link-card:hover .pill-arrow {
+      transform: translateX(3px);
+    }
+
+    /* Regal Bottom Mahotsav Section */
     .program-section {
-      background: var(--matte-surface);
-      border: 1px solid var(--card-border);
+      position: relative;
+      background: linear-gradient(180deg, #FFF9EC 0%, #F8E8C8 100%);
+      border: 1.5px solid var(--gold-rich);
       border-radius: 20px;
-      padding: 20px 16px;
+      padding: 22px 16px 18px;
+      box-shadow:
+        inset 0 0 24px rgba(212, 155, 66, 0.14),
+        0 8px 24px rgba(110, 17, 32, 0.08);
       text-align: center;
+      overflow: hidden;
     }
 
     .program-kicker {
       font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--saffron-gold);
-      letter-spacing: 0.3px;
+      font-weight: 700;
+      color: var(--gold-saffron);
+      letter-spacing: 0.35px;
       margin-bottom: 4px;
     }
 
     .program-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--maroon);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--maroon-deep);
       line-height: 1.25;
     }
 
     .program-subtitle {
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-size: 1.06rem;
+      font-weight: 700;
       color: var(--text-primary);
       margin-top: 2px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    /* Balanced 2x2 Responsive Grid + Centered 5th Item */
+    /* 2x2 Grid + Centered 5th Item with Maroon-Gold Circular Medallions */
     .utsav-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    .utsav-item {
-      background: var(--card-surface);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 12px 10px;
+    .utsav-card {
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px solid rgba(212, 155, 66, 0.45);
+      border-radius: 16px;
+      padding: 14px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 7px;
-      min-height: 92px;
+      gap: 8px;
+      min-height: 112px;
     }
 
-    .utsav-item--full {
+    .utsav-card--full {
       grid-column: 1 / -1;
       flex-direction: row;
       justify-content: center;
       min-height: auto;
-      padding: 10px 14px;
+      padding: 11px 16px;
+      gap: 12px;
     }
 
-    .utsav-icon {
-      width: 34px;
-      height: 34px;
+    .utsav-medallion {
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: #FBF1DF;
-      border: 1px solid #E6CFA8;
+      background: linear-gradient(145deg, #9C1B2E 0%, #6E1120 65%, #B8741E 100%);
+      border: 2px solid #FDE4AE;
+      box-shadow:
+        0 0 0 1.5px #D49B42,
+        0 5px 12px rgba(110, 17, 32, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: var(--maroon);
     }
 
     .utsav-label {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
       line-height: 1.3;
+      min-height: 2.3em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Date, Time & Venue */
+    .utsav-card--full .utsav-label {
+      min-height: auto;
+    }
+
+    /* Event Details */
     .event-details {
-      background: var(--card-surface);
-      border: 1px solid var(--card-border);
+      background: #FFFFFF;
+      border: 1px solid rgba(212, 155, 66, 0.42);
       border-radius: 14px;
       padding: 13px 14px;
       text-align: left;
@@ -446,34 +647,33 @@
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: #FAF2E4;
-      border: 1px solid var(--card-border);
+      background: #FCF5E6;
+      border: 1px solid var(--gold-rich);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: var(--maroon);
+      color: var(--maroon-deep);
       margin-top: 1px;
     }
 
     .detail-row strong {
-      color: var(--maroon);
-      font-weight: 600;
+      color: var(--maroon-deep);
+      font-weight: 700;
     }
 
-    /* Vachikayein */
     .info-card {
-      background: var(--card-surface);
-      border: 1px solid var(--card-border);
+      background: #FFFFFF;
+      border: 1px solid rgba(212, 155, 66, 0.42);
       border-radius: 14px;
       padding: 13px 14px;
       margin-bottom: 14px;
     }
 
     .info-heading {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--maroon);
+      color: var(--maroon-deep);
       margin-bottom: 6px;
       letter-spacing: 0.2px;
     }
@@ -482,8 +682,8 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--text-primary);
     }
 
@@ -493,7 +693,6 @@
       font-size: 0.84rem;
     }
 
-    /* Sahyogi Sansthayein */
     .sahyogi-list {
       list-style: none;
       display: flex;
@@ -512,30 +711,32 @@
     }
 
     .sahyogi-list li::before {
-      content: "•";
-      color: var(--saffron-gold);
-      font-weight: 700;
+      content: "✦";
+      color: var(--gold-saffron);
+      font-size: 0.65rem;
+      margin-top: 3px;
       flex-shrink: 0;
     }
 
     /* Organizers & Contact */
     .contact-card {
-      background: var(--maroon);
+      background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon-velvet) 100%);
       color: #FFFDF9;
       border-radius: 14px;
       padding: 14px;
+      border: 1px solid var(--gold-rich);
     }
 
     .org-line {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       line-height: 1.55;
       margin-bottom: 10px;
-      color: #FDF7EC;
+      color: var(--parchment);
     }
 
     .org-line strong {
-      color: #F4D294;
-      font-weight: 600;
+      color: var(--gold-champagne);
+      font-weight: 700;
     }
 
     .call-buttons {
@@ -549,19 +750,20 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #FFFDF9;
-      color: var(--maroon);
+      background: var(--gold-champagne);
+      color: var(--maroon-deep);
       text-decoration: none;
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 0.82rem;
       font-weight: 700;
       padding: 7px 14px;
       border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .call-btn:hover {
-      background: #FAF2E4;
+      background: #FFFFFF;
       transform: translateY(-1px);
     }
 
@@ -569,293 +771,486 @@
       transform: scale(0.98);
     }
 
-    /* Footer */
     .footer {
       margin-top: 22px;
       padding-top: 14px;
-      border-top: 1px solid #EFE2CC;
+      border-top: 1px solid rgba(212, 155, 66, 0.38);
     }
 
     .footer-quote {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--maroon);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
       margin-bottom: 3px;
     }
 
     .footer-jai {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-muted);
     }
 
-    /* Mobile spacing adjustment */
     @media (max-width: 480px) {
       body {
-        padding: 12px 12px 28px;
+        padding: 12px 12px 32px;
       }
-      .main-card {
-        padding: 22px 16px 24px;
+      .card-body {
+        padding: 8px 16px 24px;
       }
     }
 
-    /* Accessibility: respect reduced motion */
     @media (prefers-reduced-motion: reduce) {
-      .mandala-bg,
-      .emblem-halo,
-      .lotus-icon::after {
-        animation: none;
+      .mandala-svg,
+      .spark,
+      .toran-garland,
+      .medallion-halo,
+      .lotus-chakra-ring,
+      .diya-flame,
+      .diya-glow,
+      .lotus-center::after,
+      .action-pill::after {
+        animation: none !important;
       }
       .fade-up {
         opacity: 1;
         transform: none;
-        animation: none;
+        animation: none !important;
       }
       .link-card,
       .action-pill,
+      .pill-arrow,
       .call-btn {
-        transition: none;
+        transition: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <div class="mandala-bg" aria-hidden="true"></div>
+  <!-- Intricate Multi-Layered Inline SVG Sacred Mandala Watermark -->
+  <div class="mandala-stage" aria-hidden="true">
+    <svg class="mandala-svg" viewBox="0 0 400 400" fill="none">
+      <g stroke="currentColor">
+        <circle cx="200" cy="200" r="186" stroke-width="1.2" stroke-dasharray="6 4"/>
+        <circle cx="200" cy="200" r="168" stroke-width="1"/>
+        <circle cx="200" cy="200" r="140" stroke-width="1.4" stroke-dasharray="3 5"/>
+        <circle cx="200" cy="200" r="108" stroke-width="1"/>
+        <circle cx="200" cy="200" r="76" stroke-width="1.2"/>
+        <!-- 16 Outer Petals -->
+        <g stroke-width="1.2">
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(22.5 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(45 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(67.5 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(90 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(112.5 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(135 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(157.5 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(180 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(202.5 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(225 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(247.5 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(270 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(292.5 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(315 200 200)"/>
+          <path d="M200 18 Q214 55 200 92 Q186 55 200 18 Z" transform="rotate(337.5 200 200)"/>
+        </g>
+        <!-- Inner 8-pointed Sacred Star -->
+        <rect x="130" y="130" width="140" height="140" stroke-width="1"/>
+        <rect x="130" y="130" width="140" height="140" stroke-width="1" transform="rotate(45 200 200)"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 16 Floating Sacred Light Particles -->
+  <div class="particles-layer" aria-hidden="true">
+    <span class="spark" style="left: 7%;  width: 6px; height: 6px; --dur: 11s; --delay: 0s;   --sway: 18px;"></span>
+    <span class="spark" style="left: 14%; width: 4px; height: 4px; --dur: 14s; --delay: -3s;  --sway: -14px;"></span>
+    <span class="spark" style="left: 21%; width: 7px; height: 7px; --dur: 13s; --delay: -6s;  --sway: 22px;"></span>
+    <span class="spark" style="left: 28%; width: 5px; height: 5px; --dur: 10s; --delay: -2s;  --sway: -16px;"></span>
+    <span class="spark" style="left: 35%; width: 4px; height: 4px; --dur: 15s; --delay: -8s;  --sway: 12px;"></span>
+    <span class="spark" style="left: 42%; width: 6px; height: 6px; --dur: 12s; --delay: -4s;  --sway: -20px;"></span>
+    <span class="spark" style="left: 49%; width: 5px; height: 5px; --dur: 11s; --delay: -9s;  --sway: 15px;"></span>
+    <span class="spark" style="left: 56%; width: 7px; height: 7px; --dur: 14s; --delay: -1s;  --sway: -18px;"></span>
+    <span class="spark" style="left: 63%; width: 4px; height: 4px; --dur: 13s; --delay: -5s;  --sway: 14px;"></span>
+    <span class="spark" style="left: 70%; width: 6px; height: 6px; --dur: 10s; --delay: -7s;  --sway: -15px;"></span>
+    <span class="spark" style="left: 77%; width: 5px; height: 5px; --dur: 15s; --delay: -2.5s;--sway: 20px;"></span>
+    <span class="spark" style="left: 84%; width: 7px; height: 7px; --dur: 12s; --delay: -10s; --sway: -12px;"></span>
+    <span class="spark" style="left: 91%; width: 4px; height: 4px; --dur: 11s; --delay: -4.5s;--sway: 16px;"></span>
+    <span class="spark" style="left: 11%; width: 5px; height: 5px; --dur: 16s; --delay: -11s; --sway: -19px;"></span>
+    <span class="spark" style="left: 52%; width: 4px; height: 4px; --dur: 13s; --delay: -6.5s;--sway: 14px;"></span>
+    <span class="spark" style="left: 88%; width: 6px; height: 6px; --dur: 14s; --delay: -8.5s;--sway: -16px;"></span>
+  </div>
 
   <main class="main-card">
-    <header class="fade-up">
+    <!-- Royal Temple Header Banner with Mango-Leaf & Marigold Toran + Jharokha Bottom -->
+    <header class="temple-header fade-up">
+      <svg class="toran-garland" viewBox="0 0 468 34" height="34" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <g id="toranUnit">
+            <!-- Mango leaves -->
+            <path d="M6,2 Q14,18 18,26 Q22,18 30,2 Z" fill="#2E6F40" stroke="#1E4D2B" stroke-width="0.8"/>
+            <path d="M18,2 L18,24" stroke="#74C365" stroke-width="0.8"/>
+            <path d="M32,2 Q40,16 44,23 Q48,16 56,2 Z" fill="#3B824E" stroke="#1E4D2B" stroke-width="0.8"/>
+            <!-- Marigold (Genda) flowers -->
+            <circle cx="6" cy="8" r="5.5" fill="#F59E0B"/>
+            <circle cx="6" cy="8" r="3.2" fill="#FBBF24"/>
+            <circle cx="31" cy="7" r="5.5" fill="#EA580C"/>
+            <circle cx="31" cy="7" r="3" fill="#F59E0B"/>
+            <circle cx="18" cy="27" r="3.2" fill="#FDE047"/>
+          </g>
+        </defs>
+        <path d="M0,2 Q234,12 468,2" stroke="#D49B42" stroke-width="2" fill="none"/>
+        <use href="#toranUnit" x="0"/>
+        <use href="#toranUnit" x="58"/>
+        <use href="#toranUnit" x="116"/>
+        <use href="#toranUnit" x="174"/>
+        <use href="#toranUnit" x="232"/>
+        <use href="#toranUnit" x="290"/>
+        <use href="#toranUnit" x="348"/>
+        <use href="#toranUnit" x="406"/>
+      </svg>
+
       <div class="mantras">
         <span>॥ श्री गणेशाय नमः ॥</span>
         <span>॥ श्री हर्ष भैरवाय नमः ॥</span>
       </div>
 
-      <div class="emblem-wrap">
-        <div class="emblem-halo" aria-hidden="true"></div>
-        <div class="emblem-circle">
+      <!-- Subtle Jharokha Arch Bottom Edge -->
+      <svg class="jharokha-arch" viewBox="0 0 468 22" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 Q117,0 165,16 Q234,24 303,16 Q351,0 468,0 L468,22 L0,22 Z" fill="#FCF5E6"/>
+        <path d="M0,1 Q117,1 165,17 Q234,24 303,17 Q351,1 468,1" fill="none" stroke="#D49B42" stroke-width="1.5"/>
+      </svg>
+    </header>
+
+    <div class="card-body">
+      <!-- Delicate Corner Paisley/Mandala Filigree -->
+      <svg class="filigree filigree--tl" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M4,4 C28,4 46,22 46,46 M4,14 C22,14 36,28 36,46 M14,4 C14,22 28,36 46,36" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="10" cy="10" r="3" fill="currentColor"/>
+        <circle cx="24" cy="14" r="1.8" fill="currentColor"/>
+        <circle cx="14" cy="24" r="1.8" fill="currentColor"/>
+      </svg>
+      <svg class="filigree filigree--tr" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M4,4 C28,4 46,22 46,46 M4,14 C22,14 36,28 36,46 M14,4 C14,22 28,36 46,36" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="10" cy="10" r="3" fill="currentColor"/>
+        <circle cx="24" cy="14" r="1.8" fill="currentColor"/>
+        <circle cx="14" cy="24" r="1.8" fill="currentColor"/>
+      </svg>
+
+      <!-- Royal Mataji Medallion with 16-Petal Lotus Chakra Ring -->
+      <div class="medallion-wrap fade-up">
+        <div class="medallion-halo" aria-hidden="true"></div>
+        <svg class="lotus-chakra-ring" viewBox="0 0 168 168" fill="none" aria-hidden="true">
+          <g stroke="#D49B42" fill="#FDE4AE" fill-opacity="0.38">
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(22.5 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(45 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(67.5 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(90 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(112.5 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(135 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(157.5 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(180 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(202.5 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(225 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(247.5 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(270 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(292.5 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(315 84 84)"/>
+            <path d="M84 4 Q91 16 84 26 Q77 16 84 4 Z" transform="rotate(337.5 84 84)"/>
+          </g>
+          <circle cx="84" cy="84" r="69" stroke="#C88A2B" stroke-width="1" stroke-dasharray="3 3"/>
+        </svg>
+
+        <div class="medallion-inner">
           <img src="logo.png" alt="श्री जीण माता जी" />
         </div>
       </div>
 
-      <h1 class="title-hi">श्री जीण धाम ट्रस्ट (रजि.) इन्दौर</h1>
-      <p class="title-en">Shree Jeen Dham Trust (Reg.), Indore</p>
-
-      <div class="lotus-divider" aria-hidden="true">
-        <span class="lotus-icon">
-          <svg width="32" height="22" viewBox="0 0 64 44" fill="none">
-            <path d="M32 4C27 14 25 24 32 34C39 24 37 14 32 4Z" fill="#7A1E2C" stroke="#C88A2B" stroke-width="1.6"/>
-            <path d="M32 34C22 30 16 20 18 10C24 14 29 22 32 34Z" fill="#942B3B" stroke="#C88A2B" stroke-width="1.4"/>
-            <path d="M32 34C42 30 48 20 46 10C40 14 35 22 32 34Z" fill="#942B3B" stroke="#C88A2B" stroke-width="1.4"/>
-            <path d="M32 35C18 35 10 28 8 19C16 20 24 26 32 35Z" fill="#C88A2B"/>
-            <path d="M32 35C46 35 54 28 56 19C48 20 40 26 32 35Z" fill="#C88A2B"/>
-          </svg>
-        </span>
+      <div class="fade-up d-1">
+        <h1 class="title-hi">श्री जीण धाम ट्रस्ट (रजि.) इन्दौर</h1>
+        <p class="title-en">Shree Jeen Dham Trust (Reg.), Indore</p>
       </div>
-    </header>
 
-    <div class="section-label fade-up delay-1">हमारे आधिकारिक सोशल मीडिया से जुड़ें</div>
+      <!-- Twin Animated Brass Diyas Flanking Ornate Lotus Divider -->
+      <div class="sacred-divider fade-up d-1" aria-hidden="true">
+        <span class="divider-line"></span>
+        <!-- Left Animated Diya -->
+        <svg class="diya-svg" viewBox="0 0 34 34" fill="none">
+          <circle class="diya-glow" cx="17" cy="12" r="10" fill="url(#diyaAura)"/>
+          <defs>
+            <radialGradient id="diyaAura">
+              <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g class="diya-flame">
+            <path d="M17 4 C14.2 8.5 13.5 11.5 13.5 13.5 C13.5 15.6 15.1 17 17 17 C18.9 17 20.5 15.6 20.5 13.5 C20.5 11.5 19.8 8.5 17 4 Z" fill="#F97316"/>
+            <path d="M17 7.5 C15.4 10.2 15 12 15 13.4 C15 14.6 15.9 15.5 17 15.5 C18.1 15.5 19 14.6 19 13.4 C19 12 18.6 10.2 17 7.5 Z" fill="#FEF08A"/>
+          </g>
+          <path d="M6 19 C6 24.5 10.8 27.5 17 27.5 C23.2 27.5 28 24.5 28 19 Z" fill="#C88A2B" stroke="#7A1E2C" stroke-width="1.2"/>
+          <ellipse cx="17" cy="19" rx="11" ry="2.2" fill="#E6B65C" stroke="#7A1E2C" stroke-width="1"/>
+        </svg>
 
-    <div class="links">
-      <a class="link-card fade-up delay-1" href="https://www.facebook.com/share/14wGw1Fy5tz" target="_blank" rel="noopener">
-        <span class="icon-badge icon-fb" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.5v3h2.8v8h3.2z"/>
+        <span class="lotus-center">
+          <svg width="34" height="24" viewBox="0 0 64 44" fill="none">
+            <path d="M32 4C27 14 25 24 32 34C39 24 37 14 32 4Z" fill="#7A1E2C" stroke="#D49B42" stroke-width="1.6"/>
+            <path d="M32 34C22 30 16 20 18 10C24 14 29 22 32 34Z" fill="#9C1B2E" stroke="#D49B42" stroke-width="1.4"/>
+            <path d="M32 34C42 30 48 20 46 10C40 14 35 22 32 34Z" fill="#9C1B2E" stroke="#D49B42" stroke-width="1.4"/>
+            <path d="M32 35C18 35 10 28 8 19C16 20 24 26 32 35Z" fill="#D49B42"/>
+            <path d="M32 35C46 35 54 28 56 19C48 20 40 26 32 35Z" fill="#D49B42"/>
           </svg>
         </span>
-        <span class="btn-text">
-          <div class="btn-title">Facebook Page</div>
-          <div class="btn-sub">उत्सव, सूचना एवं ताज़ा अपडेट्स</div>
-        </span>
-        <span class="action-pill">Follow</span>
-      </a>
 
-      <a class="link-card fade-up delay-2" href="https://whatsapp.com/channel/0029Vb9FoHm5PO16M08Avx3S" target="_blank" rel="noopener">
-        <span class="icon-badge icon-wa-ch" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2.5 21.5l4.58-1.06A9.9 9.9 0 1 0 12.04 2zm5.77 14.02c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.74-2.13 1.01-2.42c.27-.3.58-.37.78-.37h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.96.3.15.5.22.57.34.08.12.08.7-.16 1.38z"/>
-          </svg>
-        </span>
-        <span class="btn-text">
-          <div class="btn-title">WhatsApp Channel</div>
-          <div class="btn-sub">दैनिक दर्शन एवं कार्यक्रम जानकारी</div>
-        </span>
-        <span class="action-pill">Follow</span>
-      </a>
+        <!-- Right Animated Diya -->
+        <svg class="diya-svg diya-svg--right" viewBox="0 0 34 34" fill="none">
+          <circle class="diya-glow" cx="17" cy="12" r="10" fill="url(#diyaAura)"/>
+          <g class="diya-flame">
+            <path d="M17 4 C14.2 8.5 13.5 11.5 13.5 13.5 C13.5 15.6 15.1 17 17 17 C18.9 17 20.5 15.6 20.5 13.5 C20.5 11.5 19.8 8.5 17 4 Z" fill="#F97316"/>
+            <path d="M17 7.5 C15.4 10.2 15 12 15 13.4 C15 14.6 15.9 15.5 17 15.5 C18.1 15.5 19 14.6 19 13.4 C19 12 18.6 10.2 17 7.5 Z" fill="#FEF08A"/>
+          </g>
+          <path d="M6 19 C6 24.5 10.8 27.5 17 27.5 C23.2 27.5 28 24.5 28 19 Z" fill="#C88A2B" stroke="#7A1E2C" stroke-width="1.2"/>
+          <ellipse cx="17" cy="19" rx="11" ry="2.2" fill="#E6B65C" stroke="#7A1E2C" stroke-width="1"/>
+        </svg>
+        <span class="divider-line"></span>
+      </div>
 
-      <a class="link-card fade-up delay-3" href="https://chat.whatsapp.com/JtZzVg9vwcqApdKeerpdPT" target="_blank" rel="noopener">
-        <span class="icon-badge icon-wa-gp" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-          </svg>
-        </span>
-        <span class="btn-text">
-          <div class="btn-title">WhatsApp Group</div>
-          <div class="btn-sub">भक्त मण्डल ग्रुप से जुड़ें</div>
-        </span>
-        <span class="action-pill">Join</span>
-      </a>
+      <div class="section-label fade-up d-2">हमारे आधिकारिक सोशल मीडिया से जुड़ें</div>
 
-      <a class="link-card fade-up delay-4" href="https://www.instagram.com/shreejeendhamtrustindore?hvrq=eHQ1ZGd6aXZyMHM0" target="_blank" rel="noopener">
-        <span class="icon-badge icon-ig" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-          </svg>
-        </span>
-        <span class="btn-text">
-          <div class="btn-title">Instagram</div>
-          <div class="btn-sub">भजन रील्स, फोटोज़ एवं झलकियाँ</div>
-        </span>
-        <span class="action-pill">Follow</span>
-      </a>
+      <!-- 5 Tactile Social Link Cards -->
+      <div class="links">
+        <a class="link-card fade-up d-2" href="https://www.facebook.com/share/14wGw1Fy5tz" target="_blank" rel="noopener">
+          <span class="icon-badge icon-fb" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.5v3h2.8v8h3.2z"/>
+            </svg>
+          </span>
+          <span class="btn-text">
+            <div class="btn-title">Facebook Page</div>
+            <div class="btn-sub">उत्सव, सूचना एवं ताज़ा अपडेट्स</div>
+          </span>
+          <span class="action-pill">Follow <span class="pill-arrow">→</span></span>
+        </a>
 
-      <a class="link-card fade-up delay-5" href="https://youtube.com/@shrijeendhamtrustregindore6030?si=DSUHXkfW6QzLp4Wx" target="_blank" rel="noopener">
-        <span class="icon-badge icon-yt" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
-          </svg>
-        </span>
-        <span class="btn-text">
-          <div class="btn-title">YouTube Channel</div>
-          <div class="btn-sub">मंगल पाठ, भजन एवं लाइव प्रसारण</div>
-        </span>
-        <span class="action-pill">Subscribe</span>
-      </a>
+        <a class="link-card fade-up d-3" href="https://whatsapp.com/channel/0029Vb9FoHm5PO16M08Avx3S" target="_blank" rel="noopener">
+          <span class="icon-badge icon-wa-ch" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2.5 21.5l4.58-1.06A9.9 9.9 0 1 0 12.04 2zm5.77 14.02c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.74-2.13 1.01-2.42c.27-.3.58-.37.78-.37h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.96.3.15.5.22.57.34.08.12.08.7-.16 1.38z"/>
+            </svg>
+          </span>
+          <span class="btn-text">
+            <div class="btn-title">WhatsApp Channel</div>
+            <div class="btn-sub">दैनिक दर्शन एवं कार्यक्रम जानकारी</div>
+          </span>
+          <span class="action-pill">Follow <span class="pill-arrow">→</span></span>
+        </a>
+
+        <a class="link-card fade-up d-4" href="https://chat.whatsapp.com/JtZzVg9vwcqApdKeerpdPT" target="_blank" rel="noopener">
+          <span class="icon-badge icon-wa-gp" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+          </span>
+          <span class="btn-text">
+            <div class="btn-title">WhatsApp Group</div>
+            <div class="btn-sub">भक्त मण्डल ग्रुप से जुड़ें</div>
+          </span>
+          <span class="action-pill">Join <span class="pill-arrow">→</span></span>
+        </a>
+
+        <a class="link-card fade-up d-5" href="https://www.instagram.com/shreejeendhamtrustindore?hvrq=eHQ1ZGd6aXZyMHM0" target="_blank" rel="noopener">
+          <span class="icon-badge icon-ig" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </span>
+          <span class="btn-text">
+            <div class="btn-title">Instagram</div>
+            <div class="btn-sub">भजन रील्स, फोटोज़ एवं झलकियाँ</div>
+          </span>
+          <span class="action-pill">Follow <span class="pill-arrow">→</span></span>
+        </a>
+
+        <a class="link-card fade-up d-6" href="https://youtube.com/@shrijeendhamtrustregindore6030?si=DSUHXkfW6QzLp4Wx" target="_blank" rel="noopener">
+          <span class="icon-badge icon-yt" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+            </svg>
+          </span>
+          <span class="btn-text">
+            <div class="btn-title">YouTube Channel</div>
+            <div class="btn-sub">मंगल पाठ, भजन एवं लाइव प्रसारण</div>
+          </span>
+          <span class="action-pill">Subscribe <span class="pill-arrow">→</span></span>
+        </a>
+      </div>
+
+      <!-- Regal Bottom Mahotsav Section -->
+      <section class="program-section fade-up d-7">
+        <svg class="filigree filigree--tl" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <path d="M4,4 C28,4 46,22 46,46 M4,14 C22,14 36,28 36,46" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="10" cy="10" r="2.6" fill="currentColor"/>
+        </svg>
+        <svg class="filigree filigree--tr" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <path d="M4,4 C28,4 46,22 46,46 M4,14 C22,14 36,28 36,46" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="10" cy="10" r="2.6" fill="currentColor"/>
+        </svg>
+
+        <p class="program-kicker">पावन आमंत्रण एवं भव्य महोत्सव</p>
+        <h2 class="program-title">श्री जीणमाता</h2>
+        <p class="program-subtitle">मंगल पाठ</p>
+
+        <!-- 2x2 Grid + Centered 5th Item with Maroon-Gold Medallions -->
+        <div class="utsav-grid">
+          <div class="utsav-card">
+            <span class="utsav-medallion" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path class="diya-flame" style="transform-origin:12px 11px" d="M12 3 C9.8 6.5 9.2 9 9.2 10.6 C9.2 12.2 10.5 13.5 12 13.5 C13.5 13.5 14.8 12.2 14.8 10.6 C14.8 9 14.2 6.5 12 3 Z" fill="#FEF08A"/>
+                <path d="M5 15 C5 19 8.1 21 12 21 C15.9 21 19 19 19 15 Z" fill="#F5BE62" stroke="#FDE4AE" stroke-width="1"/>
+              </svg>
+            </span>
+            <span class="utsav-label">अखण्ड ज्योति</span>
+          </div>
+
+          <div class="utsav-card">
+            <span class="utsav-medallion" aria-hidden="true">
+              <!-- Sacred Kalash SVG -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4 C10 6.5 9.5 8 12 10 C14.5 8 14 6.5 12 4 Z" fill="#FEF08A"/>
+                <path d="M7 9 Q12 6 17 9" stroke="#86EFAC" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M8.5 10 H15.5 L16.8 15 C17.2 18.2 15 20.5 12 20.5 C9 20.5 6.8 18.2 7.2 15 Z" fill="#F5BE62" stroke="#FDE4AE" stroke-width="1"/>
+              </svg>
+            </span>
+            <span class="utsav-label">जन्मोत्सव</span>
+          </div>
+
+          <div class="utsav-card">
+            <span class="utsav-medallion" aria-hidden="true">
+              <!-- Floral Gajra SVG -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="2.6" fill="#F59E0B"/>
+                <circle cx="12" cy="6.5" r="2.4" fill="#FEF08A"/>
+                <circle cx="12" cy="17.5" r="2.4" fill="#FEF08A"/>
+                <circle cx="6.5" cy="12" r="2.4" fill="#FDE4AE"/>
+                <circle cx="17.5" cy="12" r="2.4" fill="#FDE4AE"/>
+                <circle cx="8" cy="8" r="2" fill="#FBBF24"/>
+                <circle cx="16" cy="8" r="2" fill="#FBBF24"/>
+                <circle cx="8" cy="16" r="2" fill="#FBBF24"/>
+                <circle cx="16" cy="16" r="2" fill="#FBBF24"/>
+              </svg>
+            </span>
+            <span class="utsav-label">गजरा उत्सव</span>
+          </div>
+
+          <div class="utsav-card">
+            <span class="utsav-medallion" aria-hidden="true">
+              <!-- Decorative Chunri SVG -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7 C7 4.5 9.5 9.5 12 7 C14.5 4.5 17 9.5 20 7 V17 C17 19.5 14.5 14.5 12 17 C9.5 19.5 7 14.5 4 17 Z" fill="#FDA4AF" stroke="#FDE4AE" stroke-width="1.2"/>
+                <circle cx="9" cy="12" r="1.1" fill="#FEF08A"/>
+                <circle cx="15" cy="12" r="1.1" fill="#FEF08A"/>
+              </svg>
+            </span>
+            <span class="utsav-label">चूनरी उत्सव</span>
+          </div>
+
+          <div class="utsav-card utsav-card--full">
+            <span class="utsav-medallion" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4 C14.4 7.8 18 10.8 18 15 A6 6 0 1 1 6 15 C6 10.8 9.6 7.8 12 4 Z" fill="#86EFAC" stroke="#FDE4AE" stroke-width="1.2"/>
+                <circle cx="12" cy="14.5" r="2" fill="#166534"/>
+              </svg>
+            </span>
+            <span class="utsav-label">मेहंदी उत्सव</span>
+          </div>
+        </div>
+
+        <div class="event-details">
+          <div class="detail-row">
+            <span class="detail-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </span>
+            <div><strong>दिनांक:</strong> 10 जनवरी 2027, रविवार</div>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15 14"/>
+              </svg>
+            </span>
+            <div><strong>समय:</strong> दोपहर 2 बजे से</div>
+          </div>
+
+          <div class="detail-row">
+            <span class="detail-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <div><strong>शुभ स्थान:</strong> मीरा गॉर्डन, ए.बी. रोड़, इन्दौर (म.प्र.)</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-heading">मंगल पाठ वाचिकाएं</div>
+          <div class="vachika-list">
+            <div>प्रियंका गुप्ता <span class="vachika-city">• हैदराबाद</span></div>
+            <div>रिया शर्मा <span class="vachika-city">• कोलकाता</span></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-heading">सहयोगी संस्थाएँ</div>
+          <ul class="sahyogi-list">
+            <li>श्री जीण माता चेरिटेबल ट्रस्ट - पाटनीपुरा, इन्दौर</li>
+            <li>श्री जीण धाम - ग्रेटर ब्रजेश्वरी, इन्दौर</li>
+            <li>श्री जीण माता भक्त मण्डल - महू</li>
+            <li>श्री जीण माता मासिक मंगलपाठ उत्सव समिति - इन्दौर</li>
+            <li>श्री जीण सेना - पाटनीपुरा, इन्दौर</li>
+            <li>श्री जीण माता महिला मण्डल - इन्दौर</li>
+            <li>पूज्य कुलदेवी जीण माता परिवार इन्दौर</li>
+            <li>श्री खाटू श्याम जीण माता मंदिर - बंगाली चौराहा, इन्दौर</li>
+            <li>श्री जीण माता भक्त मण्डल - बरुफाटक + धामनोद</li>
+          </ul>
+        </div>
+
+        <div class="contact-card">
+          <div class="org-line">
+            <strong>आयोजक :</strong> श्री जीण धाम ट्रस्ट (रजि.) इन्दौर<br/>
+            <strong>निवेदक :</strong> श्री जीण धाम वार्षिक उत्सव समिति - इन्दौर
+          </div>
+          <div class="call-buttons">
+            <a class="call-btn" href="tel:9425094046">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.62 10.79a15.1 15.1 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+              </svg>
+              9425094046
+            </a>
+            <a class="call-btn" href="tel:9425055107">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.62 10.79a15.1 15.1 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+              </svg>
+              9425055107
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer fade-up d-7">
+        <p class="footer-quote">माँ के लाडले लाडली आप और हम</p>
+        <p class="footer-jai">॥ श्री जीण माता की जय ॥</p>
+      </footer>
     </div>
-
-    <!-- Bottom Mahotsav Section -->
-    <section class="program-section fade-up delay-6">
-      <p class="program-kicker">पावन आमंत्रण एवं भव्य महोत्सव</p>
-      <h2 class="program-title">श्री जीणमाता</h2>
-      <p class="program-subtitle">मंगल पाठ</p>
-
-      <!-- 2x2 Responsive Grid + Centered 5th Item -->
-      <div class="utsav-grid">
-        <div class="utsav-item">
-          <span class="utsav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 3c0 0-3 4-3 6.5a3 3 0 0 0 6 0C15 7 12 3 12 3z" fill="#C88A2B" stroke="#7A1E2C"/>
-              <path d="M5 14c0 3.5 3.1 6 7 6s7-2.5 7-6H5z" fill="#E6CFA8" stroke="#7A1E2C"/>
-            </svg>
-          </span>
-          <span class="utsav-label">अखण्ड ज्योति</span>
-        </div>
-
-        <div class="utsav-item">
-          <span class="utsav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 4l2 5.2h5.5l-4.4 3.3 1.7 5.3L12 14.6 7.2 17.8l1.7-5.3L4.5 9.2H10L12 4z" fill="#E6CFA8" stroke="#7A1E2C"/>
-            </svg>
-          </span>
-          <span class="utsav-label">जन्मोत्सव</span>
-        </div>
-
-        <div class="utsav-item">
-          <span class="utsav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <circle cx="12" cy="12" r="2.8" fill="#C88A2B"/>
-              <circle cx="12" cy="6.5" r="2.2" fill="#E6CFA8"/>
-              <circle cx="12" cy="17.5" r="2.2" fill="#E6CFA8"/>
-              <circle cx="6.5" cy="12" r="2.2" fill="#E6CFA8"/>
-              <circle cx="17.5" cy="12" r="2.2" fill="#E6CFA8"/>
-            </svg>
-          </span>
-          <span class="utsav-label">गजरा उत्सव</span>
-        </div>
-
-        <div class="utsav-item">
-          <span class="utsav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <path d="M4 8c3-2.5 5.5 2.5 8 0s5-2.5 8 0v8c-3-2.5-5.5 2.5-8 0s-5 2.5-8 0V8z" fill="#E6CFA8" stroke="#7A1E2C"/>
-            </svg>
-          </span>
-          <span class="utsav-label">चूनरी उत्सव</span>
-        </div>
-
-        <div class="utsav-item utsav-item--full">
-          <span class="utsav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <path d="M12 4c2.2 3.8 6 6.8 6 11a6 6 0 1 1-12 0c0-4.2 3.8-7.2 6-11z" fill="#E6CFA8" stroke="#7A1E2C"/>
-              <circle cx="12" cy="14.5" r="2" fill="#7A1E2C"/>
-            </svg>
-          </span>
-          <span class="utsav-label">मेहंदी उत्सव</span>
-        </div>
-      </div>
-
-      <div class="event-details">
-        <div class="detail-row">
-          <span class="detail-icon" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="4" width="18" height="18" rx="2"/>
-              <line x1="16" y1="2" x2="16" y2="6"/>
-              <line x1="8" y1="2" x2="8" y2="6"/>
-              <line x1="3" y1="10" x2="21" y2="10"/>
-            </svg>
-          </span>
-          <div><strong>दिनांक:</strong> 10 जनवरी 2027, रविवार</div>
-        </div>
-
-        <div class="detail-row">
-          <span class="detail-icon" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9"/>
-              <polyline points="12 7 12 12 15 14"/>
-            </svg>
-          </span>
-          <div><strong>समय:</strong> दोपहर 2 बजे से</div>
-        </div>
-
-        <div class="detail-row">
-          <span class="detail-icon" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-          </span>
-          <div><strong>शुभ स्थान:</strong> मीरा गॉर्डन, ए.बी. रोड़, इन्दौर (म.प्र.)</div>
-        </div>
-      </div>
-
-      <div class="info-card">
-        <div class="info-heading">मंगल पाठ वाचिकाएं</div>
-        <div class="vachika-list">
-          <div>प्रियंका गुप्ता <span class="vachika-city">• हैदराबाद</span></div>
-          <div>रिया शर्मा <span class="vachika-city">• कोलकाता</span></div>
-        </div>
-      </div>
-
-      <div class="info-card">
-        <div class="info-heading">सहयोगी संस्थाएँ</div>
-        <ul class="sahyogi-list">
-          <li>श्री जीण माता चेरिटेबल ट्रस्ट - पाटनीपुरा, इन्दौर</li>
-          <li>श्री जीण धाम - ग्रेटर ब्रजेश्वरी, इन्दौर</li>
-          <li>श्री जीण माता भक्त मण्डल - महू</li>
-          <li>श्री जीण माता मासिक मंगलपाठ उत्सव समिति - इन्दौर</li>
-          <li>श्री जीण सेना - पाटनीपुरा, इन्दौर</li>
-          <li>श्री जीण माता महिला मण्डल - इन्दौर</li>
-          <li>पूज्य कुलदेवी जीण माता परिवार इन्दौर</li>
-          <li>श्री खाटू श्याम जीण माता मंदिर - बंगाली चौराहा, इन्दौर</li>
-          <li>श्री जीण माता भक्त मण्डल - बरुफाटक + धामनोद</li>
-        </ul>
-      </div>
-
-      <div class="contact-card">
-        <div class="org-line">
-          <strong>आयोजक :</strong> श्री जीण धाम ट्रस्ट (रजि.) इन्दौर<br/>
-          <strong>निवेदक :</strong> श्री जीण धाम वार्षिक उत्सव समिति - इन्दौर
-        </div>
-        <div class="call-buttons">
-          <a class="call-btn" href="tel:9425094046">📞 9425094046</a>
-          <a class="call-btn" href="tel:9425055107">📞 9425055107</a>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer fade-up delay-6">
-      <p class="footer-quote">माँ के लाडले लाडली आप और हम</p>
-      <p class="footer-jai">॥ श्री जीण माता की जय ॥</p>
-    </footer>
   </main>
 </body>
 </html>
