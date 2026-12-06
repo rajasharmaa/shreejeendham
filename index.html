@@ -3,242 +3,282 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>श्री जीण धाम ट्रस्ट (रजि.) इन्दौर | श्री जीणमाता मंगल पाठ 2027</title>
+  <title>श्री जीण धाम ट्रस्ट (रजि.) इन्दौर | Shree Jeen Dham Trust</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --crimson: #b91c1c;
-      --deep-red: #7f1d1d;
-      --gold: #d97706;
-      --bright-gold: #f59e0b;
-      --soft-cream: #fffdf5;
-      --warm-amber: #fef3c7;
-      --maroon: #450a0a;
-      --royal-blue: #1e3a8a;
+      --bg-top: #FDF7EC;
+      --bg-bottom: #F7EBD7;
+      --card-surface: #FFFDF9;
+      --card-border: #E6CFA8;
+      --matte-surface: #FAF2E4;
+      --maroon: #7A1E2C;
+      --maroon-soft: #942B3B;
+      --saffron-gold: #C88A2B;
+      --text-primary: #3A221D;
+      --text-muted: #6E5349;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: "Noto Sans Devanagari", "Poppins", sans-serif;
+      font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 0%, #fef9c3 0%, #fde68a 42%, #fed7aa 100%);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-primary);
       display: flex;
       justify-content: center;
-      padding: 18px 12px 36px;
-      color: var(--maroon);
+      align-items: flex-start;
+      padding: 24px 16px 40px;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Soft soothing mandala glow */
-    body::before {
-      content: "";
+    /* Ultra-subtle radial mandala / sun-ray watermark (6-8% opacity, 40s calm rotation) */
+    .mandala-bg {
       position: fixed;
-      top: -220px;
+      top: -180px;
       left: 50%;
-      transform: translateX(-50%);
-      width: 760px;
-      height: 760px;
-      background: conic-gradient(
-        from 0deg,
-        rgba(245, 158, 11, 0.12) 0deg 15deg,
-        transparent 15deg 30deg,
-        rgba(185, 28, 28, 0.08) 30deg 45deg,
-        transparent 45deg 60deg,
-        rgba(245, 158, 11, 0.12) 60deg 75deg,
-        transparent 75deg 90deg,
-        rgba(185, 28, 28, 0.08) 90deg 105deg,
-        transparent 105deg 120deg,
-        rgba(245, 158, 11, 0.12) 120deg 135deg,
-        transparent 135deg 150deg,
-        rgba(185, 28, 28, 0.08) 150deg 165deg,
-        transparent 165deg 180deg,
-        rgba(245, 158, 11, 0.12) 180deg 195deg,
-        transparent 195deg 210deg,
-        rgba(185, 28, 28, 0.08) 210deg 225deg,
-        transparent 225deg 240deg,
-        rgba(245, 158, 11, 0.12) 240deg 255deg,
-        transparent 255deg 270deg,
-        rgba(185, 28, 28, 0.08) 270deg 285deg,
-        transparent 285deg 300deg,
-        rgba(245, 158, 11, 0.12) 300deg 315deg,
-        transparent 315deg 330deg,
-        rgba(185, 28, 28, 0.08) 330deg 345deg,
-        transparent 345deg 360deg
-      );
+      width: 720px;
+      height: 720px;
+      margin-left: -360px;
       border-radius: 50%;
-      z-index: 0;
       pointer-events: none;
-      animation: spinSlow 70s linear infinite;
+      z-index: 0;
+      opacity: 0.07;
+      background:
+        radial-gradient(circle, rgba(200, 138, 43, 0.55) 0%, rgba(200, 138, 43, 0) 68%),
+        repeating-conic-gradient(
+          from 0deg,
+          rgba(122, 30, 44, 0.65) 0deg 6deg,
+          transparent 6deg 18deg
+        );
+      animation: mandalaRotate 40s linear infinite, mandalaBreath 8s ease-in-out infinite;
     }
 
-    @keyframes spinSlow {
-      from { transform: translateX(-50%) rotate(0deg); }
-      to { transform: translateX(-50%) rotate(360deg); }
+    @keyframes mandalaRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    .poster-card {
+    @keyframes mandalaBreath {
+      0%, 100% { opacity: 0.06; }
+      50% { opacity: 0.08; }
+    }
+
+    /* Main Card Surface */
+    .main-card {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 470px;
-      background: linear-gradient(180deg, #fffef7 0%, #fef9e7 48%, #fef3c7 100%);
-      border-radius: 26px;
-      border: 3px solid var(--gold);
+      max-width: 460px;
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
       box-shadow:
-        0 0 0 5px var(--crimson),
-        0 0 0 8px var(--bright-gold),
-        0 24px 52px rgba(127, 29, 29, 0.25);
-      overflow: hidden;
-    }
-
-    /* Traditional Toran SVG Banner */
-    .toran-wrap {
-      width: 100%;
-      line-height: 0;
-      background: linear-gradient(180deg, #b91c1c 0%, #991b1b 100%);
-    }
-
-    .content {
-      padding: 12px 18px 26px;
+        0 18px 44px rgba(58, 34, 29, 0.07),
+        0 4px 14px rgba(200, 138, 43, 0.06);
+      padding: 26px 22px 28px;
       text-align: center;
     }
 
+    /* Entrance Animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 60ms; }
+    .delay-2 { animation-delay: 120ms; }
+    .delay-3 { animation-delay: 180ms; }
+    .delay-4 { animation-delay: 240ms; }
+    .delay-5 { animation-delay: 300ms; }
+    .delay-6 { animation-delay: 360ms; }
+
+    @keyframes fadeUpIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Auspicious Mantras */
     .mantras {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--crimson);
-      margin-bottom: 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--maroon);
+      opacity: 0.88;
+      margin-bottom: 18px;
+      letter-spacing: 0.2px;
     }
 
-    /* Devi Photo Frame */
-    .avatar-wrap {
+    /* Circular Emblem / Logo with Soft Golden Halo */
+    .emblem-wrap {
+      position: relative;
       display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .avatar-ring {
-      width: 138px;
-      height: 138px;
-      border-radius: 50%;
-      padding: 6px;
-      background: conic-gradient(from 0deg, #dc2626, #f59e0b, #fde047, #dc2626, #f59e0b, #dc2626);
-      box-shadow: 0 0 30px rgba(245, 158, 11, 0.45), 0 8px 20px rgba(127, 29, 29, 0.22);
-      display: flex;
       align-items: center;
       justify-content: center;
+      margin-bottom: 16px;
     }
 
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
+    .emblem-halo {
+      position: absolute;
+      width: 146px;
+      height: 146px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid #fffbeb;
+      background: radial-gradient(circle, rgba(200, 138, 43, 0.24) 0%, rgba(200, 138, 43, 0.04) 60%, transparent 75%);
+      animation: haloPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.98); opacity: 0.85; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    .emblem-circle {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid var(--card-border);
+      box-shadow: 0 6px 20px rgba(122, 30, 44, 0.09);
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
 
-    .avatar-inner img {
+    .emblem-circle img {
       width: 92%;
       height: 92%;
       object-fit: contain;
     }
 
+    /* Titles */
     .title-hi {
-      font-size: 1.48rem;
-      font-weight: 800;
-      color: var(--crimson);
-      text-shadow: 0 2px 0 rgba(254, 240, 138, 0.9);
-      line-height: 1.25;
-      margin-bottom: 3px;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.3;
+      margin-bottom: 4px;
     }
 
     .title-en {
-      font-family: "Poppins", sans-serif;
+      font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--royal-blue);
-      letter-spacing: 0.3px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.25px;
     }
 
-    /* Decorative SVG Lotus Divider */
+    /* Refined Lotus Divider with Gentle Light-Sheen Pass */
     .lotus-divider {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin: 12px 0 14px;
+      gap: 12px;
+      margin: 16px 0 18px;
+      overflow: hidden;
     }
 
     .lotus-divider::before,
     .lotus-divider::after {
       content: "";
       flex: 1;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--card-border), transparent);
     }
 
-    .section-pill {
+    .lotus-icon {
+      position: relative;
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(90deg, #b91c1c, #dc2626, #b91c1c);
-      color: #fef08a;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 5px 16px;
+      padding: 2px 6px;
+      overflow: hidden;
       border-radius: 999px;
-      border: 1.5px solid #f59e0b;
-      box-shadow: 0 4px 10px rgba(185, 28, 28, 0.22);
-      margin-bottom: 14px;
     }
 
-    /* Social Link Buttons */
+    .lotus-icon::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      transform: skewX(-20deg);
+      animation: sacredSheen 7s ease-in-out infinite;
+    }
+
+    @keyframes sacredSheen {
+      0%, 72% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    /* Understated Section Label with Hairline Dividers */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #EDE0CA;
+    }
+
+    /* Social Link Cards */
     .links {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 22px;
+      gap: 11px;
+      margin-bottom: 26px;
     }
 
-    .link-btn {
+    .link-card {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
       text-decoration: none;
-      padding: 11px 14px;
-      border-radius: 15px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid #f59e0b;
-      box-shadow: 0 5px 12px rgba(127, 29, 29, 0.08);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      padding: 13px 14px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid #EFE2CC;
+      box-shadow: 0 2px 8px rgba(58, 34, 29, 0.04);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease;
       text-align: left;
     }
 
-    .link-btn:hover {
+    .link-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(185, 28, 28, 0.15);
-      background: #fffbeb;
+      border-color: var(--saffron-gold);
+      box-shadow: 0 8px 20px rgba(200, 138, 43, 0.12);
     }
 
-    .link-btn:active {
-      transform: scale(0.985);
+    .link-card:active {
+      transform: scale(0.98);
     }
 
     .icon-badge {
@@ -249,132 +289,147 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: #ffffff;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.14);
+      color: #FFFFFF;
     }
 
-    .icon-fb { background: linear-gradient(135deg, #1877f2, #0d5bd9); }
-    .icon-wa-ch { background: linear-gradient(135deg, #128c7e, #075e54); }
-    .icon-wa-gp { background: linear-gradient(135deg, #25d366, #128c7e); }
-    .icon-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-    .icon-yt { background: linear-gradient(135deg, #ff0000, #cc0000); }
+    .icon-fb { background: #1877F2; }
+    .icon-wa-ch { background: #128C7E; }
+    .icon-wa-gp { background: #22C55E; }
+    .icon-ig { background: linear-gradient(45deg, #F09433, #E6683C, #DC2743, #CC2366, #BC1888); }
+    .icon-yt { background: #EF4444; }
 
-    .btn-text { flex: 1; min-width: 0; }
+    .btn-text {
+      flex: 1;
+      min-width: 0;
+    }
 
     .btn-title {
-      font-family: "Poppins", "Noto Sans Devanagari", sans-serif;
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif;
       font-size: 0.96rem;
       font-weight: 700;
-      color: var(--maroon);
-      line-height: 1.2;
+      color: var(--text-primary);
+      line-height: 1.25;
     }
 
     .btn-sub {
-      font-size: 0.75rem;
-      color: #9a3412;
-      margin-top: 2px;
+      font-size: 13.5px;
       font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.42;
+      margin-top: 2px;
     }
 
-    .arrow {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: var(--crimson);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.85rem;
+    .action-pill {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--maroon);
+      background: #FAF2E4;
+      border: 1px solid #E6CFA8;
+      padding: 5px 11px;
+      border-radius: 999px;
       flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    /* Program / Event Showcase Section */
-    .program-box {
-      background: linear-gradient(180deg, #fffdf7 0%, #fffbeb 100%);
-      border: 2px solid #d97706;
+    .link-card:hover .action-pill {
+      transform: translateX(2px);
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #FFFDF9;
+    }
+
+    /* Bottom Mahotsav Section (Informational) */
+    .program-section {
+      background: var(--matte-surface);
+      border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 18px 14px;
-      box-shadow: inset 0 0 24px rgba(251, 191, 36, 0.16), 0 8px 22px rgba(127, 29, 29, 0.10);
-      position: relative;
-    }
-
-    .program-header {
-      margin-bottom: 14px;
+      padding: 20px 16px;
+      text-align: center;
     }
 
     .program-kicker {
       font-size: 0.76rem;
-      font-weight: 700;
-      color: #b45309;
-      letter-spacing: 0.4px;
-      margin-bottom: 2px;
+      font-weight: 600;
+      color: var(--saffron-gold);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
     }
 
     .program-title {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--crimson);
-      text-shadow: 1px 1px 0 #fde047;
-      line-height: 1.2;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.25;
     }
 
     .program-subtitle {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--royal-blue);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
       margin-top: 2px;
+      margin-bottom: 16px;
     }
 
-    /* 5 Utsav Medallions Grid */
+    /* Balanced 2x2 Responsive Grid + Centered 5th Item */
     .utsav-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin: 14px 0 16px;
+      margin-bottom: 16px;
     }
 
-    .utsav-badge {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ef4444, #b91c1c 75%, #7f1d1d 100%);
-      border: 2.5px solid #fbbf24;
-      box-shadow: 0 0 0 2px #b91c1c, 0 6px 14px rgba(185, 28, 28, 0.25);
+    .utsav-item {
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: flex-start;
+      gap: 7px;
+      min-height: 92px;
+    }
+
+    .utsav-item--full {
+      grid-column: 1 / -1;
+      flex-direction: row;
       justify-content: center;
-      padding: 6px;
-      color: #fef08a;
-      transition: transform 0.2s ease;
+      min-height: auto;
+      padding: 10px 14px;
     }
 
-    .utsav-badge:hover {
-      transform: scale(1.05);
+    .utsav-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FBF1DF;
+      border: 1px solid #E6CFA8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--maroon);
     }
 
-    .utsav-badge span {
-      font-size: 0.68rem;
-      font-weight: 700;
-      line-height: 1.15;
-      margin-top: 3px;
-      color: #ffffff;
+    .utsav-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
     }
 
-    /* Event Date/Time/Venue Details */
+    /* Date, Time & Venue */
     .event-details {
-      background: #ffffff;
-      border: 1.5px solid #fde68a;
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
       border-radius: 14px;
-      padding: 12px;
+      padding: 13px 14px;
       text-align: left;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
@@ -382,125 +437,105 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.85rem;
-      line-height: 1.35;
-      color: var(--maroon);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--text-primary);
     }
 
     .detail-icon {
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
+      background: #FAF2E4;
+      border: 1px solid var(--card-border);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: var(--crimson);
+      color: var(--maroon);
+      margin-top: 1px;
     }
 
     .detail-row strong {
-      color: var(--crimson);
+      color: var(--maroon);
+      font-weight: 600;
     }
 
-    /* Vachikayein Card */
-    .vachika-box {
-      background: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%);
-      border: 1.5px solid #f87171;
+    /* Vachikayein */
+    .info-card {
+      background: var(--card-surface);
+      border: 1px solid var(--card-border);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 13px 14px;
       margin-bottom: 14px;
     }
 
-    .vachika-head {
-      display: inline-block;
-      background: var(--crimson);
-      color: #fef08a;
-      font-size: 0.74rem;
+    .info-heading {
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      color: var(--maroon);
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
     }
 
-    .vachika-names {
+    .vachika-list {
       display: flex;
       flex-direction: column;
       gap: 4px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--maroon);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
     .vachika-city {
-      color: var(--royal-blue);
-      font-weight: 600;
-      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-size: 0.84rem;
     }
 
     /* Sahyogi Sansthayein */
-    .sahyogi-box {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px dashed #d97706;
-      border-radius: 14px;
-      padding: 12px 10px;
-      margin-bottom: 14px;
-    }
-
-    .sahyogi-title {
-      display: inline-block;
-      background: #b91c1c;
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
     .sahyogi-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 0.75rem;
-      color: #450a0a;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
       text-align: left;
+      line-height: 1.4;
     }
 
     .sahyogi-list li {
       display: flex;
       align-items: flex-start;
-      gap: 6px;
-      line-height: 1.35;
+      gap: 7px;
     }
 
     .sahyogi-list li::before {
-      content: "❖";
-      color: var(--crimson);
-      font-size: 0.7rem;
-      margin-top: 1px;
+      content: "•";
+      color: var(--saffron-gold);
+      font-weight: 700;
       flex-shrink: 0;
     }
 
-    /* Contact & Organizers */
-    .contact-box {
-      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
-      color: #fffbeb;
+    /* Organizers & Contact */
+    .contact-card {
+      background: var(--maroon);
+      color: #FFFDF9;
       border-radius: 14px;
-      padding: 12px;
-      border: 1.5px solid #fbbf24;
+      padding: 14px;
     }
 
     .org-line {
-      font-size: 0.8rem;
-      line-height: 1.45;
-      margin-bottom: 8px;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      margin-bottom: 10px;
+      color: #FDF7EC;
     }
 
     .org-line strong {
-      color: #fde047;
+      color: #F4D294;
+      font-weight: 600;
     }
 
     .call-buttons {
@@ -508,327 +543,319 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-top: 6px;
     }
 
     .call-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #fef08a;
-      color: #7f1d1d;
+      background: #FFFDF9;
+      color: var(--maroon);
       text-decoration: none;
-      font-family: "Poppins", sans-serif;
-      font-size: 0.8rem;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 999px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .call-btn:hover {
-      transform: scale(1.04);
+      background: #FAF2E4;
+      transform: translateY(-1px);
+    }
+
+    .call-btn:active {
+      transform: scale(0.98);
     }
 
     /* Footer */
     .footer {
-      margin-top: 18px;
-      padding-top: 12px;
-      border-top: 1.5px dashed rgba(185, 28, 28, 0.3);
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #EFE2CC;
     }
 
     .footer-quote {
       font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--crimson);
+      font-weight: 600;
+      color: var(--maroon);
       margin-bottom: 3px;
     }
 
     .footer-jai {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--royal-blue);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
-    .bottom-border {
-      height: 10px;
-      background: repeating-linear-gradient(
-        90deg,
-        #b91c1c 0px,
-        #b91c1c 14px,
-        #f59e0b 14px,
-        #f59e0b 28px
-      );
+    /* Mobile spacing adjustment */
+    @media (max-width: 480px) {
+      body {
+        padding: 12px 12px 28px;
+      }
+      .main-card {
+        padding: 22px 16px 24px;
+      }
+    }
+
+    /* Accessibility: respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .mandala-bg,
+      .emblem-halo,
+      .lotus-icon::after {
+        animation: none;
+      }
+      .fade-up {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+      .link-card,
+      .action-pill,
+      .call-btn {
+        transition: none;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="poster-card">
-    <!-- Traditional Scalloped Toran SVG -->
-    <div class="toran-wrap" aria-hidden="true">
-      <svg viewBox="0 0 470 28" width="100%" height="28" preserveAspectRatio="none">
-        <defs>
-          <pattern id="toran" width="39.16" height="28" patternUnits="userSpaceOnUse">
-            <path d="M0,0 Q19.58,26 39.16,0 Z" fill="#f59e0b"/>
-            <path d="M3,0 Q19.58,21 36.16,0 Z" fill="#dc2626"/>
-            <circle cx="19.58" cy="18" r="2.6" fill="#fef08a"/>
-          </pattern>
-        </defs>
-        <rect width="470" height="28" fill="url(#toran)"/>
-      </svg>
-    </div>
+  <div class="mandala-bg" aria-hidden="true"></div>
 
-    <div class="content">
+  <main class="main-card">
+    <header class="fade-up">
       <div class="mantras">
         <span>॥ श्री गणेशाय नमः ॥</span>
         <span>॥ श्री हर्ष भैरवाय नमः ॥</span>
       </div>
 
-      <!-- Devi Photo -->
-      <div class="avatar-wrap">
-        <div class="avatar-ring">
-          <div class="avatar-inner">
-            <img src="logo.png" alt="श्री जीण माता जी" />
-          </div>
+      <div class="emblem-wrap">
+        <div class="emblem-halo" aria-hidden="true"></div>
+        <div class="emblem-circle">
+          <img src="logo.png" alt="श्री जीण माता जी" />
         </div>
       </div>
 
       <h1 class="title-hi">श्री जीण धाम ट्रस्ट (रजि.) इन्दौर</h1>
       <p class="title-en">Shree Jeen Dham Trust (Reg.), Indore</p>
 
-      <!-- Soothing SVG Lotus Divider -->
       <div class="lotus-divider" aria-hidden="true">
-        <svg width="34" height="24" viewBox="0 0 64 44" fill="none">
-          <path d="M32 4C27 14 25 24 32 34C39 24 37 14 32 4Z" fill="#dc2626" stroke="#f59e0b" stroke-width="1.8"/>
-          <path d="M32 34C22 30 16 20 18 10C24 14 29 22 32 34Z" fill="#ef4444" stroke="#f59e0b" stroke-width="1.5"/>
-          <path d="M32 34C42 30 48 20 46 10C40 14 35 22 32 34Z" fill="#ef4444" stroke="#f59e0b" stroke-width="1.5"/>
-          <path d="M32 35C18 35 10 28 8 19C16 20 24 26 32 35Z" fill="#f59e0b"/>
-          <path d="M32 35C46 35 54 28 56 19C48 20 40 26 32 35Z" fill="#f59e0b"/>
-          <ellipse cx="32" cy="38" rx="18" ry="3" fill="#d97706" opacity="0.45"/>
-        </svg>
+        <span class="lotus-icon">
+          <svg width="32" height="22" viewBox="0 0 64 44" fill="none">
+            <path d="M32 4C27 14 25 24 32 34C39 24 37 14 32 4Z" fill="#7A1E2C" stroke="#C88A2B" stroke-width="1.6"/>
+            <path d="M32 34C22 30 16 20 18 10C24 14 29 22 32 34Z" fill="#942B3B" stroke="#C88A2B" stroke-width="1.4"/>
+            <path d="M32 34C42 30 48 20 46 10C40 14 35 22 32 34Z" fill="#942B3B" stroke="#C88A2B" stroke-width="1.4"/>
+            <path d="M32 35C18 35 10 28 8 19C16 20 24 26 32 35Z" fill="#C88A2B"/>
+            <path d="M32 35C46 35 54 28 56 19C48 20 40 26 32 35Z" fill="#C88A2B"/>
+          </svg>
+        </span>
       </div>
+    </header>
 
-      <!-- Social Links Section -->
-      <div class="section-pill">हमारे आधिकारिक सोशल मीडिया से जुड़ें</div>
+    <div class="section-label fade-up delay-1">हमारे आधिकारिक सोशल मीडिया से जुड़ें</div>
 
-      <div class="links">
-        <a class="link-btn" href="https://www.facebook.com/share/14wGw1Fy5tz" target="_blank" rel="noopener">
-          <span class="icon-badge icon-fb" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.5v3h2.8v8h3.2z"/>
-            </svg>
-          </span>
-          <span class="btn-text">
-            <div class="btn-title">Facebook Page</div>
-            <div class="btn-sub">उत्सव, सूचना एवं ताज़ा अपडेट्स</div>
-          </span>
-          <span class="arrow">➜</span>
-        </a>
+    <div class="links">
+      <a class="link-card fade-up delay-1" href="https://www.facebook.com/share/14wGw1Fy5tz" target="_blank" rel="noopener">
+        <span class="icon-badge icon-fb" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.5v3h2.8v8h3.2z"/>
+          </svg>
+        </span>
+        <span class="btn-text">
+          <div class="btn-title">Facebook Page</div>
+          <div class="btn-sub">उत्सव, सूचना एवं ताज़ा अपडेट्स</div>
+        </span>
+        <span class="action-pill">Follow</span>
+      </a>
 
-        <a class="link-btn" href="https://whatsapp.com/channel/0029Vb9FoHm5PO16M08Avx3S" target="_blank" rel="noopener">
-          <span class="icon-badge icon-wa-ch" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2.5 21.5l4.58-1.06A9.9 9.9 0 1 0 12.04 2zm5.77 14.02c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.74-2.13 1.01-2.42c.27-.3.58-.37.78-.37h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.96.3.15.5.22.57.34.08.12.08.7-.16 1.38z"/>
-            </svg>
-          </span>
-          <span class="btn-text">
-            <div class="btn-title">WhatsApp Channel</div>
-            <div class="btn-sub">दैनिक दर्शन एवं कार्यक्रम जानकारी</div>
-          </span>
-          <span class="arrow">➜</span>
-        </a>
+      <a class="link-card fade-up delay-2" href="https://whatsapp.com/channel/0029Vb9FoHm5PO16M08Avx3S" target="_blank" rel="noopener">
+        <span class="icon-badge icon-wa-ch" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2.5 21.5l4.58-1.06A9.9 9.9 0 1 0 12.04 2zm5.77 14.02c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.96-4.4-.14-.2-1.18-1.57-1.18-3s.74-2.13 1.01-2.42c.27-.3.58-.37.78-.37h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.13.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.96.3.15.5.22.57.34.08.12.08.7-.16 1.38z"/>
+          </svg>
+        </span>
+        <span class="btn-text">
+          <div class="btn-title">WhatsApp Channel</div>
+          <div class="btn-sub">दैनिक दर्शन एवं कार्यक्रम जानकारी</div>
+        </span>
+        <span class="action-pill">Follow</span>
+      </a>
 
-        <a class="link-btn" href="https://chat.whatsapp.com/JtZzVg9vwcqApdKeerpdPT" target="_blank" rel="noopener">
-          <span class="icon-badge icon-wa-gp" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-            </svg>
-          </span>
-          <span class="btn-text">
-            <div class="btn-title">WhatsApp Group</div>
-            <div class="btn-sub">भक्त मण्डल ग्रुप से जुड़ें</div>
-          </span>
-          <span class="arrow">➜</span>
-        </a>
+      <a class="link-card fade-up delay-3" href="https://chat.whatsapp.com/JtZzVg9vwcqApdKeerpdPT" target="_blank" rel="noopener">
+        <span class="icon-badge icon-wa-gp" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+          </svg>
+        </span>
+        <span class="btn-text">
+          <div class="btn-title">WhatsApp Group</div>
+          <div class="btn-sub">भक्त मण्डल ग्रुप से जुड़ें</div>
+        </span>
+        <span class="action-pill">Join</span>
+      </a>
 
-        <a class="link-btn" href="https://www.instagram.com/shreejeendhamtrustindore?hvrq=eHQ1ZGd6aXZyMHM0" target="_blank" rel="noopener">
-          <span class="icon-badge icon-ig" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-            </svg>
-          </span>
-          <span class="btn-text">
-            <div class="btn-title">Instagram</div>
-            <div class="btn-sub">भजन रील्स, फोटोज़ एवं झलकियाँ</div>
-          </span>
-          <span class="arrow">➜</span>
-        </a>
+      <a class="link-card fade-up delay-4" href="https://www.instagram.com/shreejeendhamtrustindore?hvrq=eHQ1ZGd6aXZyMHM0" target="_blank" rel="noopener">
+        <span class="icon-badge icon-ig" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </span>
+        <span class="btn-text">
+          <div class="btn-title">Instagram</div>
+          <div class="btn-sub">भजन रील्स, फोटोज़ एवं झलकियाँ</div>
+        </span>
+        <span class="action-pill">Follow</span>
+      </a>
 
-        <a class="link-btn" href="https://youtube.com/@shrijeendhamtrustregindore6030?si=DSUHXkfW6QzLp4Wx" target="_blank" rel="noopener">
-          <span class="icon-badge icon-yt" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
-            </svg>
-          </span>
-          <span class="btn-text">
-            <div class="btn-title">YouTube Channel</div>
-            <div class="btn-sub">मंगल पाठ, भजन एवं लाइव प्रसारण</div>
-          </span>
-          <span class="arrow">➜</span>
-        </a>
-      </div>
-
-      <!-- Grand Program Section -->
-      <section class="program-box">
-        <div class="program-header">
-          <p class="program-kicker">✦ पावन आमंत्रण एवं भव्य महोत्सव ✦</p>
-          <h2 class="program-title">श्री जीणमाता</h2>
-          <p class="program-subtitle">मंगल पाठ</p>
-        </div>
-
-        <!-- 5 Utsavs with Soothing Custom SVG Icons -->
-        <div class="utsav-grid">
-          <!-- Akhand Jyoti -->
-          <div class="utsav-badge">
-            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-              <path d="M16 4C16 4 12 9.5 12 13C12 15.2 13.8 17 16 17C18.2 17 20 15.2 20 13C20 9.5 16 4 16 4Z" fill="#fde047"/>
-              <path d="M16 8C16 8 14 11 14 13C14 14.1 14.9 15 16 15C17.1 15 18 14.1 18 13C18 11 16 8 16 8Z" fill="#f97316"/>
-              <path d="M6 19C6 24 10.5 27 16 27C21.5 27 26 24 26 19H6Z" fill="#fbbf24" stroke="#fef08a" stroke-width="1.4"/>
-            </svg>
-            <span>अखण्ड<br/>ज्योति</span>
-          </div>
-
-          <!-- Janmotsav -->
-          <div class="utsav-badge">
-            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-              <path d="M16 5L18.5 11.5L25 11.5L20 15.5L22 22L16 18L10 22L12 15.5L7 11.5L13.5 11.5L16 5Z" fill="#fde047"/>
-              <circle cx="16" cy="25" r="2.5" fill="#fed7aa"/>
-              <circle cx="9" cy="25" r="1.6" fill="#fef08a"/>
-              <circle cx="23" cy="25" r="1.6" fill="#fef08a"/>
-            </svg>
-            <span>जन्मोत्सव</span>
-          </div>
-
-          <!-- Gajra Utsav -->
-          <div class="utsav-badge">
-            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-              <circle cx="16" cy="16" r="4" fill="#fbbf24"/>
-              <circle cx="16" cy="8" r="3.5" fill="#fef08a"/>
-              <circle cx="16" cy="24" r="3.5" fill="#fef08a"/>
-              <circle cx="8" cy="16" r="3.5" fill="#fed7aa"/>
-              <circle cx="24" cy="16" r="3.5" fill="#fed7aa"/>
-              <circle cx="10.5" cy="10.5" r="3" fill="#fde047"/>
-              <circle cx="21.5" cy="10.5" r="3" fill="#fde047"/>
-              <circle cx="10.5" cy="21.5" r="3" fill="#fde047"/>
-              <circle cx="21.5" cy="21.5" r="3" fill="#fde047"/>
-            </svg>
-            <span>गजरा<br/>उत्सव</span>
-          </div>
-
-          <!-- Chunri Utsav -->
-          <div class="utsav-badge">
-            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-              <path d="M6 10C10 6 14 14 18 10C22 6 26 12 26 12V22C26 22 22 16 18 20C14 24 10 16 6 20V10Z" fill="#fda4af" stroke="#fef08a" stroke-width="1.6"/>
-              <circle cx="12" cy="14" r="1.3" fill="#fef08a"/>
-              <circle cx="19" cy="15" r="1.3" fill="#fef08a"/>
-            </svg>
-            <span>चूनरी<br/>उत्सव</span>
-          </div>
-
-          <!-- Mehndi Utsav -->
-          <div class="utsav-badge">
-            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-              <path d="M16 5C19 10 25 14 25 20C25 24.5 21 27 16 27C11 27 7 24.5 7 20C7 14 13 10 16 5Z" fill="#86efac" stroke="#fef08a" stroke-width="1.5"/>
-              <circle cx="16" cy="19" r="3.5" fill="#15803d"/>
-              <circle cx="16" cy="19" r="1.4" fill="#fef08a"/>
-            </svg>
-            <span>मेहंदी<br/>उत्सव</span>
-          </div>
-        </div>
-
-        <!-- Date, Time & Venue -->
-        <div class="event-details">
-          <div class="detail-row">
-            <span class="detail-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <rect x="3" y="4" width="18" height="18" rx="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
-            </span>
-            <div><strong>दिनांक:</strong> 10 जनवरी 2027, रविवार</div>
-          </div>
-
-          <div class="detail-row">
-            <span class="detail-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="12" cy="12" r="9"/>
-                <polyline points="12 7 12 12 15 14"/>
-              </svg>
-            </span>
-            <div><strong>समय:</strong> दोपहर 2 बजे से</div>
-          </div>
-
-          <div class="detail-row">
-            <span class="detail-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-            </span>
-            <div><strong>शुभ स्थान:</strong> मीरा गॉर्डन, ए.बी. रोड़, इन्दौर (म.प्र.)</div>
-          </div>
-        </div>
-
-        <!-- Mangal Path Vachikayein -->
-        <div class="vachika-box">
-          <span class="vachika-head">मंगल पाठ वाचिकाएं</span>
-          <div class="vachika-names">
-            <div>प्रियंका गुप्ता, <span class="vachika-city">हैदराबाद</span></div>
-            <div>रिया शर्मा, <span class="vachika-city">कोलकाता</span></div>
-          </div>
-        </div>
-
-        <!-- Sahyogi Sansthayein -->
-        <div class="sahyogi-box">
-          <span class="sahyogi-title">सहयोगी संस्थाएँ</span>
-          <ul class="sahyogi-list">
-            <li>श्री जीण माता चेरिटेबल ट्रस्ट - पाटनीपुरा, इन्दौर</li>
-            <li>श्री जीण धाम - ग्रेटर ब्रजेश्वरी, इन्दौर</li>
-            <li>श्री जीण माता भक्त मण्डल - महू</li>
-            <li>श्री जीण माता मासिक मंगलपाठ उत्सव समिति - इन्दौर</li>
-            <li>श्री जीण सेना - पाटनीपुरा, इन्दौर</li>
-            <li>श्री जीण माता महिला मण्डल - इन्दौर</li>
-            <li>पूज्य कुलदेवी जीण माता परिवार इन्दौर</li>
-            <li>श्री खाटू श्याम जीण माता मंदिर - बंगाली चौराहा, इन्दौर</li>
-            <li>श्री जीण माता भक्त मण्डल - बरुफाटक + धामनोद</li>
-          </ul>
-        </div>
-
-        <!-- Organizers & Contact -->
-        <div class="contact-box">
-          <div class="org-line">
-            <strong>आयोजक :</strong> श्री जीण धाम ट्रस्ट (रजि.) इन्दौर<br/>
-            <strong>निवेदक :</strong> श्री जीण धाम वार्षिक उत्सव समिति - इन्दौर
-          </div>
-          <div class="call-buttons">
-            <a class="call-btn" href="tel:9425094046">📞 9425094046</a>
-            <a class="call-btn" href="tel:9425055107">📞 9425055107</a>
-          </div>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <p class="footer-quote">माँ के लाडले लाडली आप और हम</p>
-        <p class="footer-jai">॥ श्री जीण माता की जय ॥</p>
-      </footer>
+      <a class="link-card fade-up delay-5" href="https://youtube.com/@shrijeendhamtrustregindore6030?si=DSUHXkfW6QzLp4Wx" target="_blank" rel="noopener">
+        <span class="icon-badge icon-yt" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+          </svg>
+        </span>
+        <span class="btn-text">
+          <div class="btn-title">YouTube Channel</div>
+          <div class="btn-sub">मंगल पाठ, भजन एवं लाइव प्रसारण</div>
+        </span>
+        <span class="action-pill">Subscribe</span>
+      </a>
     </div>
 
-    <div class="bottom-border"></div>
+    <!-- Bottom Mahotsav Section -->
+    <section class="program-section fade-up delay-6">
+      <p class="program-kicker">पावन आमंत्रण एवं भव्य महोत्सव</p>
+      <h2 class="program-title">श्री जीणमाता</h2>
+      <p class="program-subtitle">मंगल पाठ</p>
+
+      <!-- 2x2 Responsive Grid + Centered 5th Item -->
+      <div class="utsav-grid">
+        <div class="utsav-item">
+          <span class="utsav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3c0 0-3 4-3 6.5a3 3 0 0 0 6 0C15 7 12 3 12 3z" fill="#C88A2B" stroke="#7A1E2C"/>
+              <path d="M5 14c0 3.5 3.1 6 7 6s7-2.5 7-6H5z" fill="#E6CFA8" stroke="#7A1E2C"/>
+            </svg>
+          </span>
+          <span class="utsav-label">अखण्ड ज्योति</span>
+        </div>
+
+        <div class="utsav-item">
+          <span class="utsav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 4l2 5.2h5.5l-4.4 3.3 1.7 5.3L12 14.6 7.2 17.8l1.7-5.3L4.5 9.2H10L12 4z" fill="#E6CFA8" stroke="#7A1E2C"/>
+            </svg>
+          </span>
+          <span class="utsav-label">जन्मोत्सव</span>
+        </div>
+
+        <div class="utsav-item">
+          <span class="utsav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="2.8" fill="#C88A2B"/>
+              <circle cx="12" cy="6.5" r="2.2" fill="#E6CFA8"/>
+              <circle cx="12" cy="17.5" r="2.2" fill="#E6CFA8"/>
+              <circle cx="6.5" cy="12" r="2.2" fill="#E6CFA8"/>
+              <circle cx="17.5" cy="12" r="2.2" fill="#E6CFA8"/>
+            </svg>
+          </span>
+          <span class="utsav-label">गजरा उत्सव</span>
+        </div>
+
+        <div class="utsav-item">
+          <span class="utsav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M4 8c3-2.5 5.5 2.5 8 0s5-2.5 8 0v8c-3-2.5-5.5 2.5-8 0s-5 2.5-8 0V8z" fill="#E6CFA8" stroke="#7A1E2C"/>
+            </svg>
+          </span>
+          <span class="utsav-label">चूनरी उत्सव</span>
+        </div>
+
+        <div class="utsav-item utsav-item--full">
+          <span class="utsav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12 4c2.2 3.8 6 6.8 6 11a6 6 0 1 1-12 0c0-4.2 3.8-7.2 6-11z" fill="#E6CFA8" stroke="#7A1E2C"/>
+              <circle cx="12" cy="14.5" r="2" fill="#7A1E2C"/>
+            </svg>
+          </span>
+          <span class="utsav-label">मेहंदी उत्सव</span>
+        </div>
+      </div>
+
+      <div class="event-details">
+        <div class="detail-row">
+          <span class="detail-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+          </span>
+          <div><strong>दिनांक:</strong> 10 जनवरी 2027, रविवार</div>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15 14"/>
+            </svg>
+          </span>
+          <div><strong>समय:</strong> दोपहर 2 बजे से</div>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </span>
+          <div><strong>शुभ स्थान:</strong> मीरा गॉर्डन, ए.बी. रोड़, इन्दौर (म.प्र.)</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-heading">मंगल पाठ वाचिकाएं</div>
+        <div class="vachika-list">
+          <div>प्रियंका गुप्ता <span class="vachika-city">• हैदराबाद</span></div>
+          <div>रिया शर्मा <span class="vachika-city">• कोलकाता</span></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-heading">सहयोगी संस्थाएँ</div>
+        <ul class="sahyogi-list">
+          <li>श्री जीण माता चेरिटेबल ट्रस्ट - पाटनीपुरा, इन्दौर</li>
+          <li>श्री जीण धाम - ग्रेटर ब्रजेश्वरी, इन्दौर</li>
+          <li>श्री जीण माता भक्त मण्डल - महू</li>
+          <li>श्री जीण माता मासिक मंगलपाठ उत्सव समिति - इन्दौर</li>
+          <li>श्री जीण सेना - पाटनीपुरा, इन्दौर</li>
+          <li>श्री जीण माता महिला मण्डल - इन्दौर</li>
+          <li>पूज्य कुलदेवी जीण माता परिवार इन्दौर</li>
+          <li>श्री खाटू श्याम जीण माता मंदिर - बंगाली चौराहा, इन्दौर</li>
+          <li>श्री जीण माता भक्त मण्डल - बरुफाटक + धामनोद</li>
+        </ul>
+      </div>
+
+      <div class="contact-card">
+        <div class="org-line">
+          <strong>आयोजक :</strong> श्री जीण धाम ट्रस्ट (रजि.) इन्दौर<br/>
+          <strong>निवेदक :</strong> श्री जीण धाम वार्षिक उत्सव समिति - इन्दौर
+        </div>
+        <div class="call-buttons">
+          <a class="call-btn" href="tel:9425094046">📞 9425094046</a>
+          <a class="call-btn" href="tel:9425055107">📞 9425055107</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer fade-up delay-6">
+      <p class="footer-quote">माँ के लाडले लाडली आप और हम</p>
+      <p class="footer-jai">॥ श्री जीण माता की जय ॥</p>
+    </footer>
   </main>
 </body>
 </html>
